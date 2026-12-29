@@ -1,0 +1,44 @@
+# Python 字节码和本地扩展
+__pycache__/
+*.py[cod]
+
+# uv 和虚拟环境，保留 uv.lock
+.venv/
+venv/
+.uv-cache/
+
+# 构建产物，保留项目固件 MICROBIT.hex
+build/
+dist/
+*.egg-info/
+*.whl
+
+# 测试、静态检查和覆盖率
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+/coverage.xml
+
+# 本地配置和运行日志
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.log
+/logs/
+
+# MCP Inspector 本地依赖
+node_modules/
+
+# 编辑器和操作系统临时文件
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,28 @@
+[project]
+name = "microbit-connector"
+version = "0.1.0"
+description = "Local MCP server for micro:bit V2 MicroPython deployment"
+requires-python = ">=3.11"
+dependencies = [
+  "anyio>=4,<5",
+  "fastmcp>=3.4.17,<4",
+  "pyocd>=0.43,<0.48",
+  "pyserial==3.5",
+]
+
+[project.scripts]
+microbit-connector = "microbit_v2_mcp.server:main"
+
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["microbit_v2_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"MICROBIT.hex" = "microbit_v2_mcp/MICROBIT.hex"
+
+[tool.hatch.build.targets.sdist]
+include = ["microbit_v2_mcp", "server.py", "MICROBIT.hex", "tests", "README.md", "uv.lock"]
+
